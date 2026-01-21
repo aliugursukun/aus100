@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <title>AI AUS</title>
+</head>
+<body>
+  <h1>Yapay Zeka AUS</h1>
+  <input type="text" id="question" placeholder="Sorunu yaz">
+  <button onclick="askAI()">Sor</button>
+  <p id="answer"></p>
+
+  <script>
+    async function askAI() {
+      const question = document.getElementById('question').value;
+      const response = await fetch("https://yapayzekaaus.aliugursukun.workers.dev/", {
+        method: "POST",
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({question})
+      });
+      const data = await response.json();
+      document.getElementById('answer').innerText = data.answer || "Yanıt yok";
+    }
+  </script>
+</body>
+</html>
